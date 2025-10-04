@@ -187,7 +187,7 @@
         .img-cont {
             width: 100%;
             height: 200px;
-            background-image: url(/images/avatar-3.jpg); /* UPDATED PATH */
+            background-image: url(/images/avatar-3.jpg);
             background-position: center;
             background-repeat: no-repeat;
             background-size: cover;
@@ -198,7 +198,7 @@
         }
         
         .jaydeen {
-            background-image: url(/images/signature-1.png); /* UPDATED PATH */
+            background-image: url(/images/signature-1.png);
             background-position: center;
             background-repeat: no-repeat;
             background-size: contain;
@@ -627,13 +627,14 @@
             margin: 0;
         }
         
-        /* Slider Section */
+        /* Slider Section - PERFECT INFINITE SCROLLING */
         .slider-cont {
             background: radial-gradient(circle, rgb(20, 20, 20) 0%, rgba(0, 0, 0, 0.903) 100%);
             width: 100%;
             padding: 30px;
             margin: 60px 0;
             border-radius: 20px;
+            overflow: hidden;
         }
         
         .btn-arrow-cont {
@@ -687,16 +688,21 @@
             color: white;
         }
         
+        .slider-wrapper {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+        
         .slider-box {
             display: flex;
             gap: 15px;
-            overflow-x: auto;
-            padding-bottom: 15px;
-            scrollbar-width: none;
+            width: max-content;
+            animation: infiniteScroll 30s linear infinite;
         }
         
-        .slider-box::-webkit-scrollbar {
-            display: none;
+        .slider-box:hover {
+            animation-play-state: paused;
         }
         
         .img-slide {
@@ -708,10 +714,20 @@
             flex-shrink: 0;
         }
         
-        .img-slide1 { background-image: url(/images/playground-2.jpg); } /* UPDATED PATH */
-        .img-slide2 { background-image: url(/images/playground-3.jpg); } /* UPDATED PATH */
-        .img-slide3 { background-image: url(/images/playground-4.jpg); } /* UPDATED PATH */
-        .img-slide4 { background-image: url(/images/playground-1.jpg); } /* UPDATED PATH */
+        .img-slide1 { background-image: url(/images/playground-2.jpg); }
+        .img-slide2 { background-image: url(/images/playground-3.jpg); }
+        .img-slide3 { background-image: url(/images/playground-4.jpg); }
+        .img-slide4 { background-image: url(/images/playground-1.jpg); }
+        
+        /* PERFECT INFINITE SCROLLING ANIMATION */
+        @keyframes infiniteScroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(calc(-250px * 4 - 15px * 4)); /* Move by total width of original slides */
+            }
+        }
         
         /* Desktop Navigation - FIXED */
         .nav-cont {
@@ -858,6 +874,11 @@
             .behind-txt {
                 min-width: 100%;
             }
+            
+            .img-slide {
+                min-width: 200px;
+                height: 140px;
+            }
         }
         
         @media (max-width: 480px) {
@@ -890,13 +911,18 @@
             .arrow-btn {
                 align-self: flex-end;
             }
+            
+            .img-slide {
+                min-width: 180px;
+                height: 120px;
+            }
         }
     </style>
 </head>
 <body>
-    <!-- VIDEO BACKGROUND - UPDATED PATH -->
+    <!-- VIDEO BACKGROUND -->
     <video autoplay muted loop id="bg-video">
-        <source src="/images/WhatsApp Video 2025-08-21 at 12.20.15_f9c190ad.mp4" type="video/mp4"> <!-- UPDATED PATH -->
+        <source src="/images/WhatsApp Video 2025-08-21 at 12.20.15_f9c190ad.mp4" type="video/mp4">
         Your browser does not support the video tag.
     </video>
     <div class="overlay"></div>
@@ -1034,7 +1060,7 @@
                     </div>
 
                     <div id="works" class="work-example">
-                        <div class="work-content" style="background-image: url(/images/works-1.jpg);"> <!-- UPDATED PATH -->
+                        <div class="work-content" style="background-image: url(/images/works-1.jpg);">
                             <div class="laptop-txt">
                                 <div class="txt-cont1">
                                     <p>Website Design</p>
@@ -1055,7 +1081,7 @@
                     </div>
 
                     <div class="work-example">
-                        <div class="work-content" style="background-image: url(/images/works-2.jpg);"> <!-- UPDATED PATH -->
+                        <div class="work-content" style="background-image: url(/images/works-2.jpg);">
                             <div class="laptop-txt">
                                 <div class="txt-cont1">
                                     <p>Website Design</p>
@@ -1076,7 +1102,7 @@
                     </div>
 
                     <div class="work-example">
-                        <div class="work-content" style="background-image: url(/images/works-3.jpg);"> <!-- UPDATED PATH -->
+                        <div class="work-content" style="background-image: url(/images/works-3.jpg);">
                             <div class="laptop-txt">
                                 <div class="txt-cont1">
                                     <p>Website Design</p>
@@ -1169,11 +1195,19 @@
                             </div>
                         </div>
 
-                        <div class="slider-box" id="sliderBox">
-                            <div class="img-slide img-slide1"></div>
-                            <div class="img-slide img-slide2"></div>
-                            <div class="img-slide img-slide3"></div>
-                            <div class="img-slide img-slide4"></div>
+                        <div class="slider-wrapper">
+                            <div class="slider-box" id="sliderBox">
+                                <!-- Original slides -->
+                                <div class="img-slide img-slide1"></div>
+                                <div class="img-slide img-slide2"></div>
+                                <div class="img-slide img-slide3"></div>
+                                <div class="img-slide img-slide4"></div>
+                                <!-- Duplicate slides for seamless looping -->
+                                <div class="img-slide img-slide1"></div>
+                                <div class="img-slide img-slide2"></div>
+                                <div class="img-slide img-slide3"></div>
+                                <div class="img-slide img-slide4"></div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1230,19 +1264,6 @@
                 navItems.forEach(i => i.classList.remove('active'));
                 this.classList.add('active');
             });
-        });
-        
-        // Simple slider functionality
-        const sliderBox = document.getElementById('sliderBox');
-        const prevBtn = document.getElementById('prevBtn');
-        const nextBtn = document.getElementById('nextBtn');
-        
-        nextBtn.addEventListener('click', () => {
-            sliderBox.scrollBy({ left: 250, behavior: 'smooth' });
-        });
-        
-        prevBtn.addEventListener('click', () => {
-            sliderBox.scrollBy({ left: -250, behavior: 'smooth' });
         });
         
         // Smooth scrolling for anchor links
